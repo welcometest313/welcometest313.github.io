@@ -86,6 +86,21 @@
     .q-header p{
         color:#666;
     }
+
+    /* 新增：答题提示条（美观统一） */
+    .quiz-tip {
+        text-align:center;
+        font-size:16px;
+        color:#804fc1;
+        margin-bottom:20px;
+        font-weight:500;
+    }
+    .quiz-tip .en {
+        font-size:14px;
+        color:#777;
+        margin-top:4px;
+    }
+
     .q-card{
         background:white;
         border-radius:18px;
@@ -174,14 +189,12 @@
     .hover-item:hover .hover-desc{display:block}
     hr{border:0;height:1px;background:#eee;margin:30px 0;}
 
-    /* 双语样式：英文浅色、清晰、不破坏排版 */
     .en {
         font-size: 14px;
         color: #777;
         margin-top: 4px;
         display: block;
     }
-    /* 紫色背景上的英文强制白色，保证看清 */
     .main-title .en,
     .btn .en {
         color: #ffffff !important;
@@ -225,6 +238,13 @@
         </h2>
         <p>1=从不 Never ｜2=很少 Rarely ｜3=一般 Sometimes ｜4=经常 Often ｜5=总是 Always</p>
     </div>
+
+    <!-- 👉 这里是你要的新增答题提示（中英双语） -->
+    <div class="quiz-tip">
+        当你身处某个逆境时：
+        <span class="en">When you are in an adverse situation:</span>
+    </div>
+
     <div id="questions"></div>
     <button class="btn">
         提交并查看结果 <span class="en" style="display:inline;margin-left:6px;" onclick="submitAndShowResult()">Submit & See Result</span>
@@ -263,7 +283,6 @@
 </div>
 
 <script>
-// 你提供的官方CERQ‑SF英文原题（已严格按顺序替换）
 const items = [
     { cn:"我认为自己应该对所发生的事负责。", en:"I feel that I am the one who is responsible for what has happened." },
     { cn:"总体而言，我认为结果是由我造成的。", en:"I think that basically the cause must lie within myself." },
@@ -286,72 +305,23 @@ const items = [
 ];
 
 const dimInfo = [
-    {
-        name:"自我责备",en:"Self-blame",type:"消极性",enType:"Negative",
-        simple:"习惯将问题责任归于自己，容易内疚、自我怀疑。",
-        simpleEn:"Tend to blame self; easily feel guilty and doubtful.",
-        rich:"你的核心思维特点是高度自省、习惯性揽责。遇到不顺时，你第一反应是「是我不够好」，容易陷入内疚、内耗。你心地善良、责任心极强，但常常过度消耗自己。建议：学会区分责任，不必事事苛责自己。",
-        richEn:"You tend to blame yourself for problems. You feel guilty easily and overthink. You are responsible and kind, but you exhaust yourself. Advice: stop blaming yourself for everything."
-    },{
-        name:"接纳",en:"Acceptance",type:"积极性",enType:"Positive",
-        simple:"能够坦然接受现实，情绪稳定，不抗拒已发生的事。",
-        simpleEn:"Calmly accept reality; stable emotions, no resistance.",
-        rich:"✨ 你的情绪稳定性堪称「天花板」面对挫折、遗憾、不如意，你从不会疯狂抗拒或崩溃逃避，而是能以成熟的心态平静接受事实。你深知「木已成舟」的道理，与其纠结内耗，不如坦然接纳，这种特质让你比80%的人都更不容易焦虑。",
-        richEn:"✨ Your emotional stability is excellent. You accept what happened calmly and maturely. You rarely feel anxious because you do not fight reality."
-    },{
-        name:"反刍",en:"Rumination",type:"消极性",enType:"Negative",
-        simple:"反复回想不愉快细节，容易钻牛角尖、陷入内耗。",
-        simpleEn:"Replay negative details; easily overthink and stuck.",
-        rich:"你心思细腻、共情力强，但容易反复回想痛苦瞬间，越想越难受。事情早已过去，你的情绪却停在原地，长期易焦虑压抑。建议：学会转移注意力，不要给情绪反复折磨你的机会。",
-        richEn:"You are sensitive and empathetic, but you replay painful moments. This causes long-term anxiety. Advice: shift your attention away from negative thoughts."
-    },{
-        name:"积极重聚焦",en:"Positive Refocus",type:"积极性",enType:"Positive",
-        simple:"主动转移注意力，用开心事冲淡负面情绪。",
-        simpleEn:"Shift focus to happy things to reduce negative feelings.",
-        rich:"你拥有很强的自愈能力，心情不好时会主动寻找快乐，不钻牛角尖。你通透、乐观，擅长自我调节，是最会自救的类型。建议：继续保持，搭配解决问题的思维会更优秀。",
-        richEn:"You have strong self-healing ability. You cheer yourself up actively. You are optimistic and good at self-regulation. Advice: keep it up and add problem-solving thinking."
-    },{
-        name:"聚焦计划",en:"Planning",type:"积极性",enType:"Positive",
-        simple:"冷静理性，优先思考解决方案，专注解决问题。",
-        simpleEn:"Calm and rational; focus on solutions first.",
-        rich:"你是理性实干型人格，遇到问题不抱怨、不内耗，第一时间思考怎么解决。你逻辑清晰、抗压能力强，靠谱又成熟。建议：继续保持，适当允许自己有情绪，不用永远硬撑。",
-        richEn:"You are rational and practical. You solve problems instead of complaining. You are reliable and mature. Advice: allow yourself to feel emotions sometimes."
-    },{
-        name:"积极重评",en:"Positive Reappraisal",type:"积极性",enType:"Positive",
-        simple:"从挫折中找成长、找意义，心态积极乐观。",
-        simpleEn:"Find growth and meaning in setbacks; positive mindset.",
-        rich:"你拥有稀缺的成长型思维，能从坏事里看到收获与蜕变。你内心强大、越挫越勇，心态好、运势佳。建议：坚持这种思维，人生会越走越宽。",
-        richEn:"You have a rare growth mindset. You see gains in difficulties. You become stronger through hardships. Advice: keep this mindset for a better life."
-    },{
-        name:"换位思考",en:"Perspective",type:"积极性",enType:"Positive",
-        simple:"多角度看待事情，心态豁达，不易极端悲观。",
-        simpleEn:"See things from multiple angles; open‑minded, not extreme.",
-        rich:"你心胸开阔、心态成熟，不会放大痛苦，懂得自我开导。你情绪弹性大、自愈快，比同龄人更通透稳定。建议：保持豁达，同时重视自己的感受。",
-        richEn:"You are open‑minded and mature. You do not exaggerate pain. You recover fast. Advice: stay open and care for your feelings."
-    },{
-        name:"灾难化",en:"Catastrophizing",type:"消极性",enType:"Negative",
-        simple:"把小事放大、过度悲观、想象最坏结果。",
-        simpleEn:"Exaggerate small things; overly imagine worst outcomes.",
-        rich:"你属于高焦虑、多虑型，遇到小事容易脑补最坏结局，自己吓自己。你缺乏安全感，常因小事心神不宁。建议：拒绝过度脑补，理性评估现实。",
-        richEn:"You are anxious and overthink. You imagine worst‑case scenarios. You lack security. Advice: stop over‑imagining and stay realistic."
-    },{
-        name:"责备他人",en:"Blame Others",type:"消极性",enType:"Negative",
-        simple:"习惯归因外界与他人，容易抱怨、不满。",
-        simpleEn:"Tend to blame outside factors; easily complain.",
-        rich:"你自尊心强，遇到问题习惯向外找原因，不易自卑，但易抱怨、觉得自己是受害者。建议：适当自我反思，减少抱怨，关注可控部分。",
-        richEn:"You have strong self-esteem and blame others easily. You do not feel inferior but complain often. Advice: reflect more and complain less."
-    }
+    {name:"自我责备",en:"Self-blame",type:"消极性",enType:"Negative",simple:"习惯将问题责任归于自己，容易内疚、自我怀疑。",simpleEn:"Tend to blame self; easily feel guilty and doubtful.",rich:"你的核心思维特点是高度自省、习惯性揽责。遇到不顺时，你第一反应是「是我不够好」，容易陷入内疚、内耗。你心地善良、责任心极强，但常常过度消耗自己。建议：学会区分责任，不必事事苛责自己。",richEn:"You tend to blame yourself for problems. You feel guilty easily and overthink. You are responsible and kind, but you exhaust yourself. Advice: stop blaming yourself for everything."},
+    {name:"接纳",en:"Acceptance",type:"积极性",enType:"Positive",simple:"能够坦然接受现实，情绪稳定，不抗拒已发生的事。",simpleEn:"Calmly accept reality; stable emotions, no resistance.",rich:"✨ 你的情绪稳定性堪称「天花板」面对挫折、遗憾、不如意，你从不会疯狂抗拒或崩溃逃避，而是能以成熟的心态平静接受事实。你深知「木已成舟」的道理，与其纠结内耗，不如坦然接纳，这种特质让你比80%的人都更不容易焦虑。",richEn:"✨ Your emotional stability is excellent. You accept what happened calmly and maturely. You rarely feel anxious because you do not fight reality."},
+    {name:"反刍",en:"Rumination",type:"消极性",enType:"Negative",simple:"反复回想不愉快细节，容易钻牛角尖、陷入内耗。",simpleEn:"Replay negative details; easily overthink and stuck.",rich:"你心思细腻、共情力强，但容易反复回想痛苦瞬间，越想越难受。事情早已过去，你的情绪却停在原地，长期易焦虑压抑。建议：学会转移注意力，不要给情绪反复折磨你的机会。",richEn:"You are sensitive and empathetic, but you replay painful moments. This causes long-term anxiety. Advice: shift your attention away from negative thoughts."},
+    {name:"积极重聚焦",en:"Positive Refocus",type:"积极性",enType:"Positive",simple:"主动转移注意力，用开心事冲淡负面情绪。",simpleEn:"Shift focus to happy things to reduce negative feelings.",rich:"你拥有很强的自愈能力，心情不好时会主动寻找快乐，不钻牛角尖。你通透、乐观，擅长自我调节，是最会自救的类型。建议：继续保持，搭配解决问题的思维会更优秀。",richEn:"You have strong self-healing ability. You cheer yourself up actively. You are optimistic and good at self-regulation. Advice: keep it up and add problem-solving thinking."},
+    {name:"聚焦计划",en:"Planning",type:"积极性",enType:"Positive",simple:"冷静理性，优先思考解决方案，专注解决问题。",simpleEn:"Calm and rational; focus on solutions first.",rich:"你是理性实干型人格，遇到问题不抱怨、不内耗，第一时间思考怎么解决。你逻辑清晰、抗压能力强，靠谱又成熟。建议：继续保持，适当允许自己有情绪，不用永远硬撑。",richEn:"You are rational and practical. You solve problems instead of complaining. You are reliable and mature. Advice: allow yourself to feel emotions sometimes."},
+    {name:"积极重评",en:"Positive Reappraisal",type:"积极性",enType:"Positive",simple:"从挫折中找成长、找意义，心态积极乐观。",simpleEn:"Find growth and meaning in setbacks; positive mindset.",rich:"你拥有稀缺的成长型思维，能从坏事里看到收获与蜕变。你内心强大、越挫越勇，心态好、运势佳。建议：坚持这种思维，人生会越走越宽。",richEn:"You have a rare growth mindset. You see gains in difficulties. You become stronger through hardships. Advice: keep this mindset for a better life."},
+    {name:"换位思考",en:"Perspective",type:"积极性",enType:"Positive",simple:"多角度看待事情，心态豁达，不易极端悲观。",simpleEn:"See things from multiple angles; open‑minded, not extreme.",rich:"你心胸开阔、心态成熟，不会放大痛苦，懂得自我开导。你情绪弹性大、自愈快，比同龄人更通透稳定。建议：保持豁达，同时重视自己的感受。",richEn:"You are open‑minded and mature. You do not exaggerate pain. You recover fast. Advice: stay open and care for your feelings."},
+    {name:"灾难化",en:"Catastrophizing",type:"消极性",enType:"Negative",simple:"把小事放大、过度悲观、想象最坏结果。",simpleEn:"Exaggerate small things; overly imagine worst outcomes.",rich:"你属于高焦虑、多虑型，遇到小事容易脑补最坏结局，自己吓自己。你缺乏安全感，常因小事心神不宁。建议：拒绝过度脑补，理性评估现实。",richEn:"You are anxious and overthink. You imagine worst‑case scenarios. You lack security. Advice: stop over‑imagining and stay realistic."},
+    {name:"责备他人",en:"Blame Others",type:"消极性",enType:"Negative",simple:"习惯归因外界与他人，容易抱怨、不满。",simpleEn:"Tend to blame outside factors; easily complain.",rich:"你自尊心强，遇到问题习惯向外找原因，不易自卑，但易抱怨、觉得自己是受害者。建议：适当自我反思，减少抱怨，关注可控部分。",richEn:"You have strong self-esteem and blame others easily. You do not feel inferior but complain often. Advice: reflect more and complain less."}
 ];
 
-// 渲染题目
 const qEl = document.getElementById("questions");
 items.forEach((txt,i)=>{
     const card = document.createElement("div");
     card.className = "q-card";
     card.innerHTML = `
-        <div class="q-text">${i+1}. ${txt.cn}
-            <span class="en">${txt.en}</span>
-        </div>
+        <div class="q-text">${i+1}. ${txt.cn}<span class="en">${txt.en}</span></div>
         <div class="opts">
             ${[1,2,3,4,5].map(n=>`
                 <input type="radio" name="q${i}" value="${n}" id="q${i}${n}">
@@ -370,46 +340,28 @@ function goPage(n){
 function submitAndShowResult(){
     let totalPos=0,totalNeg=0;
     dimInfo.forEach(d=>d.score=0);
-
     for(let i=0;i<18;i++){
         const v=document.querySelector(`input[name="q${i}"]:checked`)?.value;
         if(!v)return alert("Please answer all questions.");
         const dIndex=Math.floor(i/2);
         dimInfo[dIndex].score+=parseInt(v);
     }
-
     dimInfo.forEach(d=>{
         if(d.type==="积极性") totalPos+=d.score;
         else totalNeg+=d.score;
     });
-
     const topDim=dimInfo.reduce((a,b)=>a.score>b.score?a:b);
-
     document.getElementById("topStyleShow").innerText = topDim.name + " / " + topDim.en;
     document.getElementById("mainTypeShow").innerText = topDim.type + " / " + topDim.enType;
-    document.getElementById("totalType").innerText = totalPos>totalNeg 
-        ? "积极为主 / Positive" 
-        : "消极为主 / Negative";
+    document.getElementById("totalType").innerText = totalPos>totalNeg ? "积极为主 / Positive" : "消极为主 / Negative";
     document.getElementById("posScore").innerText = totalPos;
     document.getElementById("negScore").innerText = totalNeg;
-
-    document.getElementById("richExplain").innerHTML = `
-        <strong>专属深度解读 / Personal Analysis</strong>
-        ${topDim.rich}
-        <span class="en">${topDim.richEn}</span>
-    `;
-
+    document.getElementById("richExplain").innerHTML = `<strong>专属深度解读 / Personal Analysis</strong>${topDim.rich}<span class="en">${topDim.richEn}</span>`;
     let listHtml = "";
     dimInfo.forEach(item=>{
-        listHtml += `
-        <div class="hover-item">
-            ${item.name}（${item.type}）/ ${item.en}（${item.enType}）
-            <div class="hover-desc">${item.simple}<br><span style="font-size:12px;color:#777;">${item.simpleEn}</span></div>
-        </div>
-        `;
+        listHtml += `<div class="hover-item">${item.name}（${item.type}）/ ${item.en}（${item.enType}）<div class="hover-desc">${item.simple}<br><span style="font-size:12px;color:#777;">${item.simpleEn}</span></div></div>`;
     });
     document.getElementById("allStyleList").innerHTML = listHtml;
-
     goPage(3);
     confetti({particleCount:120,spread:70,origin:{y:0.3},colors:['#804fc1','#a878e4','#fef5ff']});
 }

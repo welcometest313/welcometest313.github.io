@@ -1,476 +1,465 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CERQ认知情绪调节测评 | CERQ Cognitive Emotion Quiz</title>
-    <style>
-        /* 全局中英文字体适配，清晰无模糊 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans CJK SC", Microsoft YaHei, Arial, sans-serif;
-        }
-        body {
-            background-color: #f7f9fc;
-            color: #2d3748;
-            line-height: 1.7;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 32px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-        }
-        .lang-bar {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        .lang-btn {
-            padding: 8px 16px;
-            border: 1px solid #4299e1;
-            background: #fff;
-            color: #4299e1;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .lang-btn.active {
-            background: #4299e1;
-            color: white;
-        }
-        h1, h2, h3 {
-            margin-bottom: 16px;
-            color: #2b6cb0;
-        }
-        .dual-text {
-            margin-bottom: 12px;
-        }
-        .cn-text {
-            font-size: 16px;
-            display: block;
-        }
-        .en-text {
-            font-size: 14px;
-            color: #64748b;
-            display: block;
-        }
-        /* 语言切换控制类 */
-        .mode-cn .en-text {
-            color: #94a3b8;
-        }
-        .mode-en .cn-text {
-            color: #94a3b8;
-        }
-        .question-card {
-            background: #f8fafc;
-            padding: 20px;
-            border-radius: 12px;
-            margin: 16px 0;
-        }
-        .options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 14px;
-        }
-        .option-item {
-            flex: 1;
-            min-width: 110px;
-            padding: 10px;
-            text-align: center;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .option-item:hover {
-            background: #e6f2ff;
-            border-color: #4299e1;
-        }
-        .option-item.selected {
-            background: #4299e1;
-            color: white;
-            border-color: #4299e1;
-        }
-        .btn-group {
-            margin-top: 30px;
-            text-align: center;
-        }
-        button.main-btn {
-            padding: 12px 36px;
-            font-size: 16px;
-            background: #3182ce;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        button.main-btn:disabled {
-            background: #a0aec0;
-            cursor: not-allowed;
-        }
-        .page {
-            display: none;
-        }
-        .page.active {
-            display: block;
-        }
-        .dimension-block {
-            background: #f0f7ff;
-            padding: 16px;
-            border-radius: 10px;
-            margin: 12px 0;
-        }
-        .score-tag {
-            display: inline-block;
-            padding: 4px 10px;
-            background: #3182ce;
-            color: white;
-            border-radius: 6px;
-            margin-left: 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遇事心态自测 | CERQ-SF Test</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+        font-family:"微软雅黑",sans-serif;
+        background:linear-gradient(120deg,#fef5ff,#e8f4ff);
+        color:#333;
+        line-height:1.8;
+        padding-bottom:50px;
+    }
+    .page{
+        display:none;
+        min-height:100vh;
+        padding:30px 20px;
+        max-width:800px;
+        margin:0 auto;
+    }
+    .page.active{display:block}
+
+    .intro-card{
+        background:#fff;
+        border-radius:24px;
+        padding:50px 35px;
+        box-shadow:0 8px 30px rgba(0,0,0,0.08);
+        text-align:center;
+        margin-top:20px;
+    }
+    .intro-card h1{
+        font-size:32px;
+        color:#804fc1;
+        margin-bottom:25px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:10px;
+    }
+    .intro-card h1::before, .intro-card h1::after{
+        content:"✨";
+        font-size:24px;
+    }
+    .intro-card p{
+        font-size:17px;
+        color:#555;
+        margin:15px 0;
+        line-height:1.8;
+    }
+    .small-tip{
+        font-size:12px;
+        color:#999;
+        margin-top:30px;
+        padding-top:15px;
+        border-top:1px solid #eee;
+    }
+    .btn{
+        background:linear-gradient(135deg,#804fc1,#9c6ed8);
+        color:white;
+        border:none;
+        padding:16px 40px;
+        border-radius:50px;
+        font-size:17px;
+        cursor:pointer;
+        margin-top:30px;
+        transition:all 0.3s;
+        box-shadow:0 4px 15px rgba(128,79,193,0.3);
+    }
+    .btn:hover{
+        transform:translateY(-2px);
+        box-shadow:0 6px 20px rgba(128,79,193,0.4);
+    }
+
+    .q-header{
+        text-align:center;
+        margin-bottom:30px;
+    }
+    .q-header h2{
+        color:#804fc1;
+        font-size:22px;
+        margin-bottom:8px;
+    }
+    .q-header p{
+        color:#666;
+    }
+    .q-card{
+        background:white;
+        border-radius:18px;
+        padding:25px;
+        margin-bottom:20px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    }
+    .q-text{
+        font-size:16px;
+        color:#222;
+        line-height:1.7;
+    }
+    .opts{
+        display:flex;
+        justify-content:space-between;
+        margin-top:18px;
+        gap:8px;
+        flex-wrap:wrap;
+    }
+    .opts label{
+        background:#f3f0ff;
+        padding:10px 15px;
+        border-radius:10px;
+        cursor:pointer;
+        font-size:15px;
+        flex:1;
+        text-align:center;
+        transition:all 0.2s;
+    }
+    .opts input{display:none}
+    .opts input:checked+label{
+        background:#804fc1;
+        color:white;
+    }
+
+    .res-card{
+        background:white;
+        border-radius:24px;
+        padding:40px 35px;
+        box-shadow:0 8px 30px rgba(0,0,0,0.08);
+        margin-top:20px;
+    }
+    .section-title{
+        display:flex;
+        align-items:center;
+        gap:8px;
+        font-size:20px;
+        color:#804fc1;
+        margin:40px 0 20px;
+    }
+    .main-result{
+        background:linear-gradient(135deg,#804fc1,#a878e4);
+        color:#fff;
+        padding:30px;
+        border-radius:20px;
+        text-align:center;
+        margin-bottom:30px;
+        box-shadow:0 6px 20px rgba(128,79,193,0.2);
+        position:relative;
+        overflow:hidden;
+    }
+    .main-result::before{content:"💫";position:absolute;top:15px;left:20px;font-size:28px;opacity:0.6;}
+    .main-result::after{content:"💫";position:absolute;bottom:15px;right:20px;font-size:28px;opacity:0.6;}
+    .main-title{font-size:19px;opacity:0.9;margin-bottom:10px;}
+    .main-style{font-size:36px;font-weight:bold;margin:10px 0;}
+    .main-tag{display:inline-block;background:rgba(255,255,255,0.2);padding:5px 15px;border-radius:20px;font-size:14px;margin-top:8px;}
+    .data-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0;}
+    .dim{background:#f9f5ff;padding:18px;border-radius:15px;font-size:16px;display:flex;align-items:center;gap:10px;}
+    .total-desc{background:#f9f5ff;padding:18px;border-radius:15px;font-size:16px;display:flex;align-items:center;gap:10px;margin:15px 0;}
+    .rich-desc{
+        background:#f8f4ff;padding:25px;border-radius:18px;margin:25px 0;line-height:1.9;
+        border-left:4px solid #804fc1;
+    }
+    .rich-desc strong{
+        color:#804fc1;font-size:18px;display:block;margin-bottom:15px;display:flex;align-items:center;gap:8px;
+    }
+    .hover-item{
+        position:relative;background:#f3f0ff;padding:18px 20px;border-radius:15px;margin:15px 0;
+        cursor:pointer;font-size:16px;color:#333;transition:all 0.2s;display:flex;align-items:center;gap:10px;
+    }
+    .hover-item::before{content:"🔹";font-size:16px;}
+    .hover-desc{
+        display:none;position:absolute;left:105%;top:0;width:350px;background:#fff;color:#333;
+        border:1px solid #eee;padding:20px;border-radius:15px;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,0.1);line-height:1.7;
+    }
+    .hover-item:hover .hover-desc{display:block}
+    hr{border:0;height:1px;background:#eee;margin:30px 0;}
+
+    /* 双语样式：不破坏排版，清晰分行 */
+    .en {
+        font-size: 14px;
+        color: #777;
+        margin-top: 4px;
+        display: block;
+    }
+</style>
 </head>
-<body class="mode-cn">
-    <div class="container">
-        <!-- 语言切换栏 -->
-        <div class="lang-bar">
-            <button class="lang-btn active" id="btnCN">中文优先 / CN First</button>
-            <button class="lang-btn" id="btnEN">英文优先 / EN First</button>
-        </div>
+<body>
 
-        <!-- 页面1：首页介绍 -->
-        <div class="page active" id="pageHome">
-            <h1 class="dual-text">
-                <span class="cn-text">认知情绪调节风格测评（CERQ-SF）</span>
-                <span class="en-text">Cognitive Emotion Regulation Style Quiz (CERQ-SF)</span>
-            </h1>
-            <div class="dual-text">
-                <span class="cn-text">本量表测量你遭遇负面事件时的内在思考习惯，共18道题目，完成后生成专属情绪调节报告。</span>
-                <span class="en-text">This scale measures your inner thinking habits when facing negative events. There are 18 questions, and a personalized emotion regulation report will be generated after completion.</span>
-            </div>
-            <div class="dual-text" style="margin-top:12px;">
-                <span class="cn-text">计分规则：1=几乎从不，2=偶尔，3=有时，4=经常，5=几乎总是</span>
-                <span class="en-text">Scoring Rule: 1=Almost Never, 2=Rarely, 3=Sometimes, 4=Often, 5=Almost Always</span>
-            </div>
-            <div class="btn-group">
-                <button class="main-btn" onclick="switchPage('pageQuiz')">
-                    <span class="cn-text">开始测试</span>
-                    <span class="en-text">Start Quiz</span>
-                </button>
-            </div>
+<!-- 页面1：引言 -->
+<div id="page1" class="page active">
+    <div class="intro-card">
+        <h1>遇事心态自测 <span class="en">Cognitive Emotion Regulation Test</span></h1>
+        <p>遇到压力、挫折或烦心事时，你习惯如何面对？
+            <span class="en">How do you usually face pressure, setbacks, or troubles?</span>
+        </p>
+        <p>有的人越挫越勇，有的人容易内耗纠结。
+            <span class="en">Some grow stronger; others easily get stuck in overthinking.</span>
+        </p>
+        <p>这份测试将精准分析你遇到挫折时的思维习惯与情绪应对风格。
+            <span class="en">This test analyzes your thinking habits and emotional coping style.</span>
+        </p>
+        <p>共 18 题｜约 3 分钟完成｜结果仅供个人参考
+            <span class="en">18 items | 3 minutes | For personal reference only</span>
+        </p>
+        <div class="small-tip">
+            本测试采用CERQ-SF心理学量表
+            <span class="en">Based on CERQ-SF Psychological Scale</span>
         </div>
-
-        <!-- 页面2：问卷答题页 -->
-        <div class="page" id="pageQuiz">
-            <h2 class="dual-text">
-                <span class="cn-text">请根据你的真实想法选择</span>
-                <span class="en-text">Please choose according to your real thoughts</span>
-            </h2>
-            <div id="questionList"></div>
-            <div class="btn-group">
-                <button class="main-btn" id="submitBtn" disabled onclick="calculateResult()">
-                    <span class="cn-text">查看我的结果</span>
-                    <span class="en-text">View My Result</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- 页面3：结果报告页 -->
-        <div class="page" id="pageResult">
-            <h2 class="dual-text">
-                <span class="cn-text">你的认知情绪调节测评报告</span>
-                <span class="en-text">Your CERQ Cognitive Emotion Regulation Report</span>
-            </h2>
-            <div id="resultContent"></div>
-            <div class="btn-group" style="margin-top:30px;">
-                <button class="main-btn" onclick="resetQuiz()">
-                    <span class="cn-text">重新测试</span>
-                    <span class="en-text">Retake Quiz</span>
-                </button>
-            </div>
-        </div>
+        <button class="btn" onclick="goPage(2)">
+            开始测试 → <span class="en" style="display:inline;margin-left:6px;">Start Test</span>
+        </button>
     </div>
+</div>
 
-    <script>
-        // 1. CERQ-SF 原版英文题干 + 标准中文翻译 18题完整库
-        const questionBank = [
-            {
-                cn: "我责怪自己发生了这样的事",
-                en: "I blame myself for what has happened",
-                dim: "selfBlame"
-            },
-            {
-                cn: "我认为自己必须接受既成的事实",
-                en: "I think that I have to accept that this has happened",
-                dim: "selfBlame"
-            },
-            {
-                cn: "我告诉自己必须接受现实",
-                en: "I tell myself that I have to accept the situation",
-                dim: "acceptance"
-            },
-            {
-                cn: "我顺从已经发生的事情",
-                en: "I resign myself to what has happened",
-                dim: "acceptance"
-            },
-            {
-                cn: "我反复回想自己经历这件事时的感受",
-                en: "I repeatedly think about how I feel about what I have experienced",
-                dim: "rumination"
-            },
-            {
-                cn: "我会多想积极的事，而非眼前发生的事情",
-                en: "I think of nicer things than what I have experienced",
-                dim: "rumination"
-            },
-            {
-                cn: "我去想和这件事无关的开心事",
-                en: "I think of pleasant things that have nothing to do with it",
-                dim: "positiveRefocus"
-            },
-            {
-                cn: "我脑海里全是让人愉快的经历",
-                en: "I think about pleasant experiences",
-                dim: "positiveRefocus"
-            },
-            {
-                cn: "我思考如何处理当下的情况",
-                en: "I think about what I can do",
-                dim: "refocusPlan"
-            },
-            {
-                cn: "我仔细规划如何应对这件事",
-                en: "I think carefully about what I can do",
-                dim: "refocusPlan"
-            },
-            {
-                cn: "我认为这件事也有好的一面",
-                en: "I think I can learn something from the situation",
-                dim: "positiveReappraise"
-            },
-            {
-                cn: "我告诉自己这件事让我变得更成熟",
-                en: "I think the situation has its positive sides",
-                dim: "positiveReappraise"
-            },
-            {
-                cn: "我会和更糟糕的事做对比",
-                en: "I think that things could have been much worse",
-                dim: "perspective"
-            },
-            {
-                cn: "我告诉自己和其他人的遭遇比起来，这点事不算什么",
-                en: "I tell myself that there are worse things in life",
-                dim: "perspective"
-            },
-            {
-                cn: "我不停想象这件事带来的可怕后果",
-                en: "I keep thinking about how terrible everything is",
-                dim: "catastrophize"
-            },
-            {
-                cn: "我反复琢磨这件事有多糟糕",
-                en: "I keep thinking about the horror of what I have experienced",
-                dim: "catastrophize"
-            },
-            {
-                cn: "我认为这件事的责任在于别人",
-                en: "I think that others are to blame for what has happened",
-                dim: "blameOther"
-            },
-            {
-                cn: "我觉得身边的人需要为这件事负责",
-                en: "I think about the mistakes others have made",
-                dim: "blameOther"
-            }
-        ];
+<!-- 页面2：答题 -->
+<div id="page2" class="page">
+    <div class="q-header">
+        <h2>请根据你的真实想法作答
+            <span class="en">Please answer according to your real thoughts</span>
+        </h2>
+        <p>1=从不 Never ｜2=很少 Rarely ｜3=一般 Sometimes ｜4=经常 Often ｜5=总是 Always</p>
+    </div>
+    <div id="questions"></div>
+    <button class="btn" onclick="submitAndShowResult()">
+        提交并查看结果 <span class="en" style="display:inline;margin-left:6px;">Submit & See Result</span>
+    </button>
+</div>
 
-        // 2. 九大维度双语名称、满分、解读文案
-        const dimensionInfo = {
-            selfBlame: {
-                cnName: "自我责备", enName: "Self-blame", full:10,
-                cnDesc: "习惯将负面事件全部归咎于自己，容易产生内疚、自我否定",
-                enDesc: "Tend to blame yourself fully for negative events, easily feel guilty and self-denial"
-            },
-            acceptance: {
-                cnName: "接纳", enName: "Acceptance", full:10,
-                cnDesc: "坦然接受已经发生的事实，不抗拒现实，情绪内耗更低",
-                enDesc: "Accept facts calmly without resisting reality, less emotional internal friction"
-            },
-            rumination: {
-                cnName: "反刍思维", enName: "Rumination", full:10,
-                cnDesc: "反复回想负面事件细节，持续沉浸在负面情绪里",
-                enDesc: "Repeatedly replay details of negative events, stuck in bad moods"
-            },
-            positiveRefocus: {
-                cnName: "积极重聚焦", enName: "Positive Refocusing", full:10,
-                cnDesc: "主动转移注意力到开心事物，快速脱离负面情绪",
-                enDesc: "Shift focus to happy things actively to get rid of negative feelings fast"
-            },
-            refocusPlan: {
-                cnName: "聚焦计划", enName: "Refocus on Planning", full:10,
-                cnDesc: "专注思考解决办法，用行动代替情绪内耗",
-                enDesc: "Focus on solutions and take action instead of emotional overthinking"
-            },
-            positiveReappraise: {
-                cnName: "积极重评", enName: "Positive Reappraisal", full:10,
-                cnDesc: "重新解读坏事，从中发现成长价值，属于成熟调节策略",
-                enDesc: "Reinterpret bad events and find growth value, a mature regulation strategy"
-            },
-            perspective: {
-                cnName: "换位思考/长远视角", enName: "Putting into Perspective", full:10,
-                cnDesc: "拉长时间维度对比，降低当下事件带来的情绪冲击",
-                enDesc: "Compare from a long-term view to reduce emotional impact of current troubles"
-            },
-            catastrophize: {
-                cnName: "灾难化", enName: "Catastrophizing", full:10,
-                cnDesc: "放大事件负面影响，预想最坏结果，极易焦虑",
-                enDesc: "Magnify negative impacts and imagine worst outcomes, highly likely to feel anxious"
-            },
-            blameOther: {
-                cnName: "责备他人", enName: "Blaming Others", full:10,
-                cnDesc: "习惯性把问题责任推给他人，难以自我反思",
-                enDesc: "Habitually shift blame to others and refuse self-reflection"
-            }
-        };
+<!-- 页面3：结果 -->
+<div id="page3" class="page">
+    <div class="res-card">
+        <div class="main-result">
+            <div class="main-title">你最惯用的情绪应对方式
+                <span class="en">Your most used emotional coping style</span>
+            </div>
+            <div class="main-style" id="topStyleShow"></div>
+            <div class="main-tag" id="mainTypeShow"></div>
+        </div>
 
-        // 全局变量
-        let userAnswers = Array(questionBank.length).fill(null);
-        const pageHome = document.getElementById("pageHome");
-        const pageQuiz = document.getElementById("pageQuiz");
-        const pageResult = document.getElementById("pageResult");
-        const questionList = document.getElementById("questionList");
-        const submitBtn = document.getElementById("submitBtn");
-        const resultContent = document.getElementById("resultContent");
-        const bodyDom = document.body;
-        const btnCN = document.getElementById("btnCN");
-        const btnEN = document.getElementById("btnEN");
+        <div class="total-desc">
+            <strong>整体调节风格：</strong><span id="totalType"></span>
+            <span class="en">Overall regulation style</span>
+        </div>
+        <div class="data-row">
+            <div class="dim"><strong>积极策略总分：</strong><span id="posScore"></span> <span class="en">Positive</span></div>
+            <div class="dim"><strong>消极策略总分：</strong><span id="negScore"></span> <span class="en">Negative</span></div>
+        </div>
 
-        // 语言切换逻辑
-        btnCN.addEventListener("click", ()=>{
-            bodyDom.className = "mode-cn";
-            btnCN.classList.add("active");
-            btnEN.classList.remove("active");
-        })
-        btnEN.addEventListener("click", ()=>{
-            bodyDom.className = "mode-en";
-            btnEN.classList.add("active");
-            btnCN.classList.remove("active");
-        })
+        <div id="richExplain" class="rich-desc"></div>
+        <hr>
 
-        // 页面切换函数
-        function switchPage(pageId){
-            document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-            document.getElementById(pageId).classList.add("active");
-            if(pageId === "pageQuiz") renderQuestions();
-        }
+        <h3 class="section-title">📚 其他应对方式（共九种）
+            <span class="en" style="font-size:16px;">Other coping styles (9 total)</span>
+        </h3>
+        <div id="allStyleList"></div>
+    </div>
+</div>
 
-        // 渲染全部18道题目
-        function renderQuestions(){
-            questionList.innerHTML = "";
-            questionBank.forEach((q, idx)=>{
-                const qWrap = document.createElement("div");
-                qWrap.className = "question-card";
-                qWrap.innerHTML = `
-                    <div class="dual-text">
-                        <span class="cn-text">${idx+1}. ${q.cn}</span>
-                        <span class="en-text">${idx+1}. ${q.en}</span>
-                    </div>
-                    <div class="options" data-qidx="${idx}">
-                        <div class="option-item" data-score="1">
-                            <span class="cn-text">几乎从不</span>
-                            <span class="en-text">Almost Never</span>
-                        </div>
-                        <div class="option-item" data-score="2">
-                            <span class="cn-text">偶尔</span>
-                            <span class="en-text">Rarely</span>
-                        </div>
-                        <div class="option-item" data-score="3">
-                            <span class="cn-text">有时</span>
-                            <span class="en-text">Sometimes</span>
-                        </div>
-                        <div class="option-item" data-score="4">
-                            <span class="cn-text">经常</span>
-                            <span class="en-text">Often</span>
-                        </div>
-                        <div class="option-item" data-score="5">
-                            <span class="cn-text">几乎总是</span>
-                            <span class="en-text">Almost Always</span>
-                        </div>
-                    </div>
-                `;
-                questionList.appendChild(qWrap);
-            })
-            // 选项点击事件绑定
-            document.querySelectorAll(".option-item").forEach(opt=>{
-                opt.addEventListener("click", function(){
-                    const parentOptWrap = this.parentElement;
-                    const qIndex = Number(parentOptWrap.dataset.qidx);
-                    const score = Number(this.dataset.score);
-                    // 清除同题其他选中
-                    parentOptWrap.querySelectorAll(".option-item").forEach(o=>o.classList.remove("selected"));
-                    this.classList.add("selected");
-                    userAnswers[qIndex] = score;
-                    checkAllAnswered();
-                })
-            })
-        }
+<script>
+// CERQ‑SF 官方原题英文 + 你原来的中文
+const items = [
+    {
+        cn:"我认为自己应该对所发生的事负责。",
+        en:"I feel responsible for what has happened."
+    },
+    {
+        cn:"总体而言，我认为结果是由我造成的。",
+        en:"I think the cause is mainly me."
+    },
+    {
+        cn:"我认为自己必须接受既成的事实。",
+        en:"I think I have to accept what has happened."
+    },
+    {
+        cn:"我认为自己必须接受当下的现状。",
+        en:"I think I have to accept the current situation."
+    },
+    {
+        cn:"我常常思考过往经历中自己的感受。",
+        en:"I often think about how I felt during the experience."
+    },
+    {
+        cn:"过往经历中的思绪和感受常令我心事重重。",
+        en:"I keep thinking about how I felt about what I experienced."
+    },
+    {
+        cn:"我会回想与当下无关的愉快往事。",
+        en:"I think about pleasant things unrelated to the event."
+    },
+    {
+        cn:"我会多想积极的事，而非眼前发生的事情。",
+        en:"I focus on positive things instead of what happened."
+    },
+    {
+        cn:"我会思考如何改变现状。",
+        en:"I think about how to change the situation."
+    },
+    {
+        cn:"我会思考最优的应对方案。",
+        en:"I plan what to do to handle the situation best."
+    },
+    {
+        cn:"我认为可以从当下的状况中有所收获。",
+        en:"I think I can learn something from the situation."
+    },
+    {
+        cn:"我认为事情的结果能让我变成更强的人。",
+        en:"I think the situation makes me grow stronger."
+    },
+    {
+        cn:"相较其他事，我认为这件事并不算糟糕。",
+        en:"I think things could be much worse."
+    },
+    {
+        cn:"我会告诉自己，生活中还有更不如意的事情。",
+        en:"I tell myself there are worse things in life."
+    },
+    {
+        cn:"我反复回想我经历的事情有多么糟糕。",
+        en:"I keep thinking about how terrible the situation is."
+    },
+    {
+        cn:"会不断思考当时的状况有多么糟糕。",
+        en:"I keep thinking about how awful the experience was."
+    },
+    {
+        cn:"我认为他人应该对所发生的事情负责。",
+        en:"I think others are responsible for what happened."
+    },
+    {
+        cn:"总体而言，我认为结果是他人导致的。",
+        en:"I think others caused the result."
+    }
+];
 
-        // 检测是否全部答题完成，启用提交按钮
-        function checkAllAnswered(){
-            const allDone = userAnswers.every(s=>s!==null);
-            submitBtn.disabled = !allDone;
-        }
+const dimInfo = [
+    {
+        name:"自我责备",en:"Self-blame",type:"消极性",enType:"Negative",
+        simple:"习惯将问题责任归于自己，容易内疚、自我怀疑。",
+        simpleEn:"Tend to blame self; easily feel guilty and doubtful.",
+        rich:"你的核心思维特点是高度自省、习惯性揽责。遇到不顺时，你第一反应是「是我不够好」，容易陷入内疚、内耗。你心地善良、责任心极强，但常常过度消耗自己。建议：学会区分责任，不必事事苛责自己。",
+        richEn:"You tend to blame yourself for problems. You feel guilty easily and overthink. You are responsible and kind, but you exhaust yourself. Advice: stop blaming yourself for everything."
+    },{
+        name:"接纳",en:"Acceptance",type:"积极性",enType:"Positive",
+        simple:"能够坦然接受现实，情绪稳定，不抗拒已发生的事。",
+        simpleEn:"Calmly accept reality; stable emotions, no resistance.",
+        rich:"✨ 你的情绪稳定性堪称「天花板」面对挫折、遗憾、不如意，你从不会疯狂抗拒或崩溃逃避，而是能以成熟的心态平静接受事实。你深知「木已成舟」的道理，与其纠结内耗，不如坦然接纳，这种特质让你比80%的人都更不容易焦虑。",
+        richEn:"✨ Your emotional stability is excellent. You accept what happened calmly and maturely. You rarely feel anxious because you do not fight reality."
+    },{
+        name:"反刍",en:"Rumination",type:"消极性",enType:"Negative",
+        simple:"反复回想不愉快细节，容易钻牛角尖、陷入内耗。",
+        simpleEn:"Replay negative details; easily overthink and stuck.",
+        rich:"你心思细腻、共情力强，但容易反复回想痛苦瞬间，越想越难受。事情早已过去，你的情绪却停在原地，长期易焦虑压抑。建议：学会转移注意力，不要给情绪反复折磨你的机会。",
+        richEn:"You are sensitive and empathetic, but you replay painful moments. This causes long-term anxiety. Advice: shift your attention away from negative thoughts."
+    },{
+        name:"积极重聚焦",en:"Positive Refocus",type:"积极性",enType:"Positive",
+        simple:"主动转移注意力，用开心事冲淡负面情绪。",
+        simpleEn:"Shift focus to happy things to reduce negative feelings.",
+        rich:"你拥有很强的自愈能力，心情不好时会主动寻找快乐，不钻牛角尖。你通透、乐观，擅长自我调节，是最会自救的类型。建议：继续保持，搭配解决问题的思维会更优秀。",
+        richEn:"You have strong self-healing ability. You cheer yourself up actively. You are optimistic and good at self-regulation. Advice: keep it up and add problem-solving thinking."
+    },{
+        name:"聚焦计划",en:"Planning",type:"积极性",enType:"Positive",
+        simple:"冷静理性，优先思考解决方案，专注解决问题。",
+        simpleEn:"Calm and rational; focus on solutions first.",
+        rich:"你是理性实干型人格，遇到问题不抱怨、不内耗，第一时间思考怎么解决。你逻辑清晰、抗压能力强，靠谱又成熟。建议：继续保持，适当允许自己有情绪，不用永远硬撑。",
+        richEn:"You are rational and practical. You solve problems instead of complaining. You are reliable and mature. Advice: allow yourself to feel emotions sometimes."
+    },{
+        name:"积极重评",en:"Positive Reappraisal",type:"积极性",enType:"Positive",
+        simple:"从挫折中找成长、找意义，心态积极乐观。",
+        simpleEn:"Find growth and meaning in setbacks; positive mindset.",
+        rich:"你拥有稀缺的成长型思维，能从坏事里看到收获与蜕变。你内心强大、越挫越勇，心态好、运势佳。建议：坚持这种思维，人生会越走越宽。",
+        richEn:"You have a rare growth mindset. You see gains in difficulties. You become stronger through hardships. Advice: keep this mindset for a better life."
+    },{
+        name:"换位思考",en:"Perspective",type:"积极性",enType:"Positive",
+        simple:"多角度看待事情，心态豁达，不易极端悲观。",
+        simpleEn:"See things from multiple angles; open‑minded, not extreme.",
+        rich:"你心胸开阔、心态成熟，不会放大痛苦，懂得自我开导。你情绪弹性大、自愈快，比同龄人更通透稳定。建议：保持豁达，同时重视自己的感受。",
+        richEn:"You are open‑minded and mature. You do not exaggerate pain. You recover fast. Advice: stay open and care for your feelings."
+    },{
+        name:"灾难化",en:"Catastrophizing",type:"消极性",enType:"Negative",
+        simple:"把小事放大、过度悲观、想象最坏结果。",
+        simpleEn:"Exaggerate small things; overly imagine worst outcomes.",
+        rich:"你属于高焦虑、多虑型，遇到小事容易脑补最坏结局，自己吓自己。你缺乏安全感，常因小事心神不宁。建议：拒绝过度脑补，理性评估现实。",
+        richEn:"You are anxious and overthink. You imagine worst‑case scenarios. You lack security. Advice: stop over‑imagining and stay realistic."
+    },{
+        name:"责备他人",en:"Blame Others",type:"消极性",enType:"Negative",
+        simple:"习惯归因外界与他人，容易抱怨、不满。",
+        simpleEn:"Tend to blame outside factors; easily complain.",
+        rich:"你自尊心强，遇到问题习惯向外找原因，不易自卑，但易抱怨、觉得自己是受害者。建议：适当自我反思，减少抱怨，关注可控部分。",
+        richEn:"You have strong self-esteem and blame others easily. You do not feel inferior but complain often. Advice: reflect more and complain less."
+    }
+];
 
-        // 计算各维度分数并生成双语结果报告
-        function calculateResult(){
-            // 初始化维度分数
-            const dimScores = {
-                selfBlame:0, acceptance:0, rumination:0, positiveRefocus:0,
-                refocusPlan:0, positiveReappraise:0, perspective:0,
-                catastrophize:0, blameOther:0
-            };
-            // 累加每题分数
-            questionBank.forEach((q, idx)=>{
-                dimScores[q.dim] += userAnswers[idx];
-            })
-            // 渲染双语报告
-            resultContent.innerHTML = "";
-            for(const dimKey in dimensionInfo){
-                const dim = dimensionInfo[dimKey];
-                const score = dimScores[dimKey];
-                const dimBlock = document.createElement("div");
-                dimBlock.className = "dimension-block";
-                dimBlock.innerHTML = `
-                    <h3 class="dual-text">
-                        <span class="cn-text">${dim.cnName} <span class="score-tag">得分：${score}/${dim.full}</span></span>
-                        <span class="en-text">${dim.enName} <span class="score-tag">Score: ${score}/${dim.full}</span></span>
-                    </h3>
-                    <div class="dual-text">
-                        <span class="cn-text">解读：${dim.cnDesc}</span>
-                        <span class="en-text">Analysis: ${dim.enDesc}</span>
-                    </div>
-                `;
-                resultContent.appendChild(dimBlock);
-            }
-            switchPage("pageResult");
-        }
+// 渲染题目
+const qEl = document.getElementById("questions");
+items.forEach((txt,i)=>{
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.innerHTML = `
+        <div class="q-text">${i+1}. ${txt.cn}
+            <span class="en">${txt.en}</span>
+        </div>
+        <div class="opts">
+            ${[1,2,3,4,5].map(n=>`
+                <input type="radio" name="q${i}" value="${n}" id="q${i}${n}">
+                <label for="q${i}${n}">${n}</label>
+            `).join("")}
+        </div>
+    `;
+    qEl.appendChild(card);
+});
 
-        // 重置测试
-        function resetQuiz(){
-            userAnswers = Array(questionBank.length).fill(null);
-            submitBtn.disabled = true;
-            switchPage("pageHome");
-        }
-    </script>
+function goPage(n){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("page"+n).classList.add("active");
+}
+
+function submitAndShowResult(){
+    let totalPos=0,totalNeg=0;
+    dimInfo.forEach(d=>d.score=0);
+
+    for(let i=0;i<18;i++){
+        const v=document.querySelector(`input[name="q${i}"]:checked`)?.value;
+        if(!v)return alert("Please answer all questions.");
+        const dIndex=Math.floor(i/2);
+        dimInfo[dIndex].score+=parseInt(v);
+    }
+
+    dimInfo.forEach(d=>{
+        if(d.type==="积极性") totalPos+=d.score;
+        else totalNeg+=d.score;
+    });
+
+    const topDim=dimInfo.reduce((a,b)=>a.score>b.score?a:b);
+
+    document.getElementById("topStyleShow").innerText = topDim.name + " / " + topDim.en;
+    document.getElementById("mainTypeShow").innerText = topDim.type + " / " + topDim.enType;
+    document.getElementById("totalType").innerText = totalPos>totalNeg 
+        ? "积极为主 / Positive" 
+        : "消极为主 / Negative";
+    document.getElementById("posScore").innerText = totalPos;
+    document.getElementById("negScore").innerText = totalNeg;
+
+    document.getElementById("richExplain").innerHTML = `
+        <strong>专属深度解读 / Personal Analysis</strong>
+        ${topDim.rich}
+        <span class="en">${topDim.richEn}</span>
+    `;
+
+    let listHtml = "";
+    dimInfo.forEach(item=>{
+        listHtml += `
+        <div class="hover-item">
+            ${item.name}（${item.type}）/ ${item.en}（${item.enType}）
+            <div class="hover-desc">${item.simple}<br><span style="font-size:12px;color:#777;">${item.simpleEn}</span></div>
+        </div>
+        `;
+    });
+    document.getElementById("allStyleList").innerHTML = listHtml;
+
+    goPage(3);
+    confetti({particleCount:120,spread:70,origin:{y:0.3},colors:['#804fc1','#a878e4','#fef5ff']});
+}
+</script>
 </body>
 </html>

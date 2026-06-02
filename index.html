@@ -87,13 +87,17 @@
         color:#666;
     }
 
-    /* 新增：答题提示条（美观统一） */
+    /* 答题提示条：白色背景 + 醒目强调 */
     .quiz-tip {
         text-align:center;
         font-size:16px;
         color:#804fc1;
-        margin-bottom:20px;
         font-weight:500;
+        background:#ffffff;
+        padding:12px 20px;
+        border-radius:14px;
+        margin-bottom:24px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.05);
     }
     .quiz-tip .en {
         font-size:14px;
@@ -239,10 +243,10 @@
         <p>1=从不 Never ｜2=很少 Rarely ｜3=一般 Sometimes ｜4=经常 Often ｜5=总是 Always</p>
     </div>
 
-    <!-- 👉 这里是你要的新增答题提示（中英双语） -->
+    <!-- 答题提示（已加白色背景 + 正确英文） -->
     <div class="quiz-tip">
         当你身处某个逆境时：
-        <span class="en">When you are in an adverse situation:</span>
+        <span class="en">When you are facing a trouble:</span>
     </div>
 
     <div id="questions"></div>

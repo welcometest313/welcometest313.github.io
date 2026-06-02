@@ -174,12 +174,18 @@
     .hover-item:hover .hover-desc{display:block}
     hr{border:0;height:1px;background:#eee;margin:30px 0;}
 
-    /* 双语样式：不破坏排版，清晰分行 */
+    /* 双语样式：英文浅色、清晰、不破坏排版 */
     .en {
         font-size: 14px;
         color: #777;
         margin-top: 4px;
         display: block;
+    }
+    /* 紫色背景上的英文强制白色，保证看清 */
+    .main-title .en,
+    .btn .en {
+        color: #ffffff !important;
+        opacity: 0.95;
     }
 </style>
 </head>
@@ -205,8 +211,8 @@
             本测试采用CERQ-SF心理学量表
             <span class="en">Based on CERQ-SF Psychological Scale</span>
         </div>
-        <button class="btn" onclick="goPage(2)">
-            开始测试 → <span class="en" style="display:inline;margin-left:6px;">Start Test</span>
+        <button class="btn">
+            开始测试 → <span class="en" style="display:inline;margin-left:6px;" onclick="goPage(2)">Start Test</span>
         </button>
     </div>
 </div>
@@ -220,8 +226,8 @@
         <p>1=从不 Never ｜2=很少 Rarely ｜3=一般 Sometimes ｜4=经常 Often ｜5=总是 Always</p>
     </div>
     <div id="questions"></div>
-    <button class="btn" onclick="submitAndShowResult()">
-        提交并查看结果 <span class="en" style="display:inline;margin-left:6px;">Submit & See Result</span>
+    <button class="btn">
+        提交并查看结果 <span class="en" style="display:inline;margin-left:6px;" onclick="submitAndShowResult()">Submit & See Result</span>
     </button>
 </div>
 
@@ -229,7 +235,8 @@
 <div id="page3" class="page">
     <div class="res-card">
         <div class="main-result">
-            <div class="main-title">你最惯用的情绪应对方式
+            <div class="main-title">
+                你最惯用的情绪应对方式
                 <span class="en">Your most used emotional coping style</span>
             </div>
             <div class="main-style" id="topStyleShow"></div>
@@ -256,80 +263,26 @@
 </div>
 
 <script>
-// CERQ‑SF 官方原题英文 + 你原来的中文
+// 你提供的官方CERQ‑SF英文原题（已严格按顺序替换）
 const items = [
-    {
-        cn:"我认为自己应该对所发生的事负责。",
-        en:"I feel responsible for what has happened."
-    },
-    {
-        cn:"总体而言，我认为结果是由我造成的。",
-        en:"I think the cause is mainly me."
-    },
-    {
-        cn:"我认为自己必须接受既成的事实。",
-        en:"I think I have to accept what has happened."
-    },
-    {
-        cn:"我认为自己必须接受当下的现状。",
-        en:"I think I have to accept the current situation."
-    },
-    {
-        cn:"我常常思考过往经历中自己的感受。",
-        en:"I often think about how I felt during the experience."
-    },
-    {
-        cn:"过往经历中的思绪和感受常令我心事重重。",
-        en:"I keep thinking about how I felt about what I experienced."
-    },
-    {
-        cn:"我会回想与当下无关的愉快往事。",
-        en:"I think about pleasant things unrelated to the event."
-    },
-    {
-        cn:"我会多想积极的事，而非眼前发生的事情。",
-        en:"I focus on positive things instead of what happened."
-    },
-    {
-        cn:"我会思考如何改变现状。",
-        en:"I think about how to change the situation."
-    },
-    {
-        cn:"我会思考最优的应对方案。",
-        en:"I plan what to do to handle the situation best."
-    },
-    {
-        cn:"我认为可以从当下的状况中有所收获。",
-        en:"I think I can learn something from the situation."
-    },
-    {
-        cn:"我认为事情的结果能让我变成更强的人。",
-        en:"I think the situation makes me grow stronger."
-    },
-    {
-        cn:"相较其他事，我认为这件事并不算糟糕。",
-        en:"I think things could be much worse."
-    },
-    {
-        cn:"我会告诉自己，生活中还有更不如意的事情。",
-        en:"I tell myself there are worse things in life."
-    },
-    {
-        cn:"我反复回想我经历的事情有多么糟糕。",
-        en:"I keep thinking about how terrible the situation is."
-    },
-    {
-        cn:"会不断思考当时的状况有多么糟糕。",
-        en:"I keep thinking about how awful the experience was."
-    },
-    {
-        cn:"我认为他人应该对所发生的事情负责。",
-        en:"I think others are responsible for what happened."
-    },
-    {
-        cn:"总体而言，我认为结果是他人导致的。",
-        en:"I think others caused the result."
-    }
+    { cn:"我认为自己应该对所发生的事负责。", en:"I feel that I am the one who is responsible for what has happened." },
+    { cn:"总体而言，我认为结果是由我造成的。", en:"I think that basically the cause must lie within myself." },
+    { cn:"我认为自己必须接受既成的事实。", en:"I think that I have to accept that this has happened." },
+    { cn:"我认为自己必须接受当下的现状。", en:"I think that I have to accept the situation." },
+    { cn:"我常常思考过往经历中自己的感受。", en:"I often think about how I feel about what I have experienced." },
+    { cn:"过往经历中的思绪和感受常令我心事重重。", en:"I am preoccupied with what I think and feel about what I have experienced." },
+    { cn:"我会回想与当下无关的愉快往事。", en:"I think of pleasant things that have nothing to do with it." },
+    { cn:"我会多想积极的事，而非眼前发生的事情。", en:"I think of something nice instead of what has happened." },
+    { cn:"我会思考如何改变现状。", en:"I think about how to change the situation." },
+    { cn:"我会思考最优的应对方案。", en:"I think about a plan of what I can do best." },
+    { cn:"我认为可以从当下的状况中有所收获。", en:"I think I can learn something from the situation." },
+    { cn:"我认为事情的结果能让我变成更强的人。", en:"I think that I can become a stronger person as a result of what has happened." },
+    { cn:"相较其他事，我认为这件事并不算糟糕。", en:"I think that it hasn’t been too bad compared to other things." },
+    { cn:"我会告诉自己，生活中还有更不如意的事情。", en:"I tell myself that there are worse things in life." },
+    { cn:"我反复回想我经历的事情有多么糟糕。", en:"I keep thinking about how terrible it is what I have experienced." },
+    { cn:"会不断思考当时的状况有多么糟糕。", en:"I continually think how horrible the situation has been." },
+    { cn:"我认为他人应该对所发生的事情负责。", en:"I feel that others are responsible for what has happened." },
+    { cn:"总体而言，我认为结果是他人导致的。", en:"I feel that basically the cause lies with others." }
 ];
 
 const dimInfo = [
